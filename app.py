@@ -136,6 +136,7 @@ def delete_student(student_id):
     return jsonify({"message": "Student deleted successfully"})
 
 
+create_table()
+
 if __name__ == "__main__":
-    create_table()
     app.run(debug=True)
