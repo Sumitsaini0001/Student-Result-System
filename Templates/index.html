@@ -4,110 +4,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudentPro | Dashboard</title>
-
+    <title>StudentPro | Student Management</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-<div class="sidebar">
-    <h2>🎓 StudentPro</h2>
+<div class="app">
 
-    <nav>
-        <a class="active" href="/">Dashboard</a>
-        <a href="#students">Students</a>
-        <a href="#add-student">Add Student</a>
-    </nav>
+    <aside class="sidebar">
+        <div class="brand">Student<span>Pro.</span></div>
 
-    <div class="sidebar-bottom">
-        Student Management System
-    </div>
-</div>
+        <p class="menu-label">MAIN MENU</p>
+        <a href="#" class="nav active">▦ Dashboard</a>
+        <a href="#addStudent" class="nav">＋ Add Student</a>
+        <a href="#records" class="nav">▤ Student Records</a>
 
-<main class="main-content">
-
-    <header class="topbar">
-        <div>
-            <h1>Dashboard</h1>
-            <p>Welcome back! Here's your student overview.</p>
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">SP</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>StudentPro Account</small>
+                </div>
+            </div>
         </div>
+    </aside>
 
-        <div class="profile">
-            <div class="avatar">S</div>
-            <span>Admin</span>
-        </div>
-    </header>
+    <main class="main">
 
-    <section class="stats">
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's your student overview.</p>
+            </div>
+            <div class="admin-tag">● Admin Panel</div>
+        </header>
 
-        <div class="stat-card">
-            <p>Total Students</p>
-            <h2 id="totalStudents">0</h2>
-            <span>Registered students</span>
-        </div>
+        <section class="stats">
 
-        <div class="stat-card">
-            <p>Average Marks</p>
-            <h2 id="averageMarks">0%</h2>
-            <span>Overall performance</span>
-        </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">♙</div>
+                <p>Total Students</p>
+                <h2 id="totalStudents">0</h2>
+                <small>Registered students</small>
+            </div>
 
-        <div class="stat-card">
-            <p>Passed Students</p>
-            <h2 id="passedStudents">0</h2>
-            <span>Successful students</span>
-        </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Passed Students</p>
+                <h2 id="passedStudents">0</h2>
+                <small>Successfully passed</small>
+            </div>
 
-        <div class="stat-card">
-            <p>Failed Students</p>
-            <h2 id="failedStudents">0</h2>
-            <span>Need improvement</span>
-        </div>
+            <div class="stat-card">
+                <div class="stat-icon red">×</div>
+                <p>Failed Students</p>
+                <h2 id="failedStudents">0</h2>
+                <small>Need improvement</small>
+            </div>
 
-    </section>
+            <div class="stat-card">
+                <div class="stat-icon orange">%</div>
+                <p>Average Percentage</p>
+                <h2 id="averagePercentage">0%</h2>
+                <small>Overall performance</small>
+            </div>
 
-    <section class="content-grid">
+        </section>
 
-        <div class="panel" id="add-student">
-            <h2>Add New Student</h2>
-            <p class="subtitle">Enter student details below.</p>
+        <section class="panel" id="addStudent">
+            <div class="section-heading">
+                <div>
+                    <h3>Add New Student</h3>
+                    <p>Enter student details and subject marks.</p>
+                </div>
+            </div>
 
             <form id="studentForm">
 
-                <label>Student Name</label>
-                <input type="text" id="name" placeholder="Enter full name" required>
+                <div class="form-grid">
+                    <div class="field full">
+                        <label>Student Name</label>
+                        <input type="text" id="name" placeholder="Enter full name" required>
+                    </div>
 
-                <label>Python Marks</label>
-                <input type="number" id="python" min="0" max="100" placeholder="0 - 100" required>
+                    <div class="field">
+                        <label>Python Marks</label>
+                        <input type="number" id="python" min="0" max="100" placeholder="0 - 100" required>
+                    </div>
 
-                <label>English Marks</label>
-                <input type="number" id="english" min="0" max="100" placeholder="0 - 100" required>
+                    <div class="field">
+                        <label>English Marks</label>
+                        <input type="number" id="english" min="0" max="100" placeholder="0 - 100" required>
+                    </div>
 
-                <label>Computer Marks</label>
-                <input type="number" id="computer" min="0" max="100" placeholder="0 - 100" required>
-
-                <button type="submit">+ Add Student</button>
-
-            </form>
-        </div>
-
-        <div class="panel" id="students">
-            <div class="table-header">
-                <div>
-                    <h2>Student Records</h2>
-                    <p class="subtitle">Manage all your students.</p>
+                    <div class="field">
+                        <label>Computer Marks</label>
+                        <input type="number" id="computer" min="0" max="100" placeholder="0 - 100" required>
+                    </div>
                 </div>
 
-                <input type="search" id="search" placeholder="Search student...">
+                <button type="submit" class="primary-btn">＋ Add Student</button>
+                <p id="message"></p>
+
+            </form>
+        </section>
+
+        <section class="panel" id="records">
+
+            <div class="section-heading records-heading">
+                <div>
+                    <h3>Student Records</h3>
+                    <p>Manage and view all student results.</p>
+                </div>
+
+                <input type="search" id="search" class="search"
+                       placeholder="Search student...">
             </div>
 
-            <div class="table-wrapper">
+            <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
-                            <th>Name</th>
-                            <th>Total</th>
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Total Marks</th>
                             <th>Percentage</th>
                             <th>Grade</th>
                             <th>Status</th>
@@ -115,153 +136,167 @@
                         </tr>
                     </thead>
 
-                    <tbody id="studentList">
+                    <tbody id="studentTable">
                         <tr>
-                            <td colspan="6" class="empty">Loading students...</td>
+                            <td colspan="7" class="empty">Loading records...</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-        </div>
 
-    </section>
+        </section>
 
-    <footer>
-        StudentPro © 2026 | Student Management System
-    </footer>
+        <footer>© 2026 StudentPro. Built with Python & Flask.</footer>
 
-</main>
+    </main>
+</div>
 
 <script>
-    const form = document.getElementById("studentForm");
-    const studentList = document.getElementById("studentList");
-    const search = document.getElementById("search");
+const form = document.getElementById("studentForm");
+const table = document.getElementById("studentTable");
+const message = document.getElementById("message");
+const search = document.getElementById("search");
 
-    let students = [];
+let students = [];
 
-    async function loadStudents() {
-        try {
-            const response = await fetch("/api/students");
-            students = await response.json();
-            displayStudents();
-            updateStats();
-        } catch (error) {
-            studentList.textContent = "Unable to load students.";
-        }
-    }
+async function loadStudents() {
+    try {
+        const response = await fetch("/api/students");
+        if (!response.ok) throw new Error("Could not load students");
 
-    function displayStudents() {
-        const keyword = search.value.toLowerCase();
+        students = await response.json();
 
-        const filtered = students.filter(student =>
-            student.name.toLowerCase().includes(keyword)
-        );
+        document.getElementById("totalStudents").textContent = students.length;
 
-        studentList.replaceChildren();
-
-        if (filtered.length === 0) {
-            const row = document.createElement("tr");
-            const cell = document.createElement("td");
-            cell.colSpan = 6;
-            cell.className = "empty";
-            cell.textContent = "No students found.";
-            row.appendChild(cell);
-            studentList.appendChild(row);
-            return;
-        }
-
-        filtered.forEach(student => {
-            const row = document.createElement("tr");
-
-            const values = [
-                student.name,
-                student.total + "/300",
-                student.percentage + "%",
-                student.grade,
-                student.status
-            ];
-
-            values.forEach(value => {
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
-            });
-
-            const actionCell = document.createElement("td");
-            const deleteButton = document.createElement("button");
-
-            deleteButton.textContent = "Delete";
-            deleteButton.className = "delete-btn";
-            deleteButton.addEventListener("click", () => deleteStudent(student.id));
-
-            actionCell.appendChild(deleteButton);
-            row.appendChild(actionCell);
-            studentList.appendChild(row);
-        });
-    }
-
-    function updateStats() {
-        const total = students.length;
         const passed = students.filter(s => s.status === "PASS").length;
-        const failed = total - passed;
+        const failed = students.length - passed;
 
-        const average = total
-            ? (students.reduce((sum, s) => sum + s.percentage, 0) / total).toFixed(1)
-            : 0;
-
-        document.getElementById("totalStudents").textContent = total;
-        document.getElementById("averageMarks").textContent = average + "%";
         document.getElementById("passedStudents").textContent = passed;
         document.getElementById("failedStudents").textContent = failed;
+
+        const average = students.length
+            ? students.reduce((sum, s) => sum + s.percentage, 0) / students.length
+            : 0;
+
+        document.getElementById("averagePercentage").textContent =
+            average.toFixed(1) + "%";
+
+        renderStudents();
+    } catch (error) {
+        table.innerHTML = '<tr><td colspan="7" class="empty">Unable to load records.</td></tr>';
+    }
+}
+
+function renderStudents() {
+    const keyword = search.value.toLowerCase();
+
+    const filtered = students.filter(s =>
+        s.name.toLowerCase().includes(keyword)
+    );
+
+    table.innerHTML = "";
+
+    if (filtered.length === 0) {
+        table.innerHTML =
+            '<tr><td colspan="7" class="empty">No students found.</td></tr>';
+        return;
     }
 
-    form.addEventListener("submit", async event => {
-        event.preventDefault();
+    filtered.forEach(student => {
+        const row = document.createElement("tr");
 
-        const student = {
-            name: document.getElementById("name").value.trim(),
-            python: Number(document.getElementById("python").value),
-            english: Number(document.getElementById("english").value),
-            computer: Number(document.getElementById("computer").value)
-        };
+        const values = [
+            student.id,
+            student.name,
+            student.total + " / 300",
+            student.percentage + "%",
+            student.grade,
+            student.status
+        ];
 
-        if (!student.name) {
-            alert("Please enter student name.");
-            return;
-        }
+        values.forEach((value, index) => {
+            const cell = document.createElement("td");
 
+            if (index === 5) {
+                const badge = document.createElement("span");
+                badge.className = student.status === "PASS" ? "status pass" : "status fail";
+                badge.textContent = value;
+                cell.appendChild(badge);
+            } else {
+                cell.textContent = value;
+            }
+
+            row.appendChild(cell);
+        });
+
+        const actionCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => deleteStudent(student.id));
+
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+    });
+}
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const student = {
+        name: document.getElementById("name").value.trim(),
+        python: document.getElementById("python").value,
+        english: document.getElementById("english").value,
+        computer: document.getElementById("computer").value
+    };
+
+    try {
         const response = await fetch("/api/students", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {"Content-Type": "application/json"},
             body: JSON.stringify(student)
         });
 
         const result = await response.json();
 
         if (!response.ok) {
-            alert(result.error || "Unable to add student.");
+            message.textContent = result.error || "Something went wrong.";
+            message.className = "error-message";
             return;
         }
 
+        message.textContent = "Student added successfully!";
+        message.className = "success-message";
+
         form.reset();
         await loadStudents();
+
+    } catch (error) {
+        message.textContent = "Server connection failed.";
+        message.className = "error-message";
+    }
+});
+
+async function deleteStudent(id) {
+    if (!confirm("Are you sure you want to delete this student?")) return;
+
+    const response = await fetch(`/api/students/${id}`, {
+        method: "DELETE"
     });
 
-    async function deleteStudent(id) {
-        if (!confirm("Are you sure you want to delete this student?")) return;
-
-        const response = await fetch("/api/students/" + id, {
-            method: "DELETE"
-        });
-
-        if (response.ok) {
-            await loadStudents();
-        }
+    if (response.ok) {
+        await loadStudents();
+    } else {
+        alert("Unable to delete student.");
     }
+}
 
-    search.addEventListener("input", displayStudents);
+search.addEventListener("input", renderStudents);
 
-    loadStudents();
+loadStudents();
 </script>
 
 </body>
